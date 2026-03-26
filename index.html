@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pampa Outdoor | Ropa y Equipo Outdoor</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== ANNOUNCEMENT BAR ===== -->
+  <div class="announcement-bar">
+    <p><i class="fas fa-truck"></i> Envíos a todo el país &nbsp;|&nbsp; <i class="fas fa-map-marker-alt"></i> Río Cuarto, Córdoba &nbsp;|&nbsp; <i class="fas fa-phone"></i> 358 4650658</p>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="header-inner">
+
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-badge">
+          <svg viewBox="0 0 200 128" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+            <defs>
+              <clipPath id="hexClip">
+                <polygon points="32,3 168,3 197,64 168,125 32,125 3,64"/>
+              </clipPath>
+            </defs>
+            <!-- Fondo hexágono -->
+            <polygon points="32,3 168,3 197,64 168,125 32,125 3,64" fill="#3c3830"/>
+            <!-- Borde dorado exterior -->
+            <polygon points="32,3 168,3 197,64 168,125 32,125 3,64" fill="none" stroke="#c9a46a" stroke-width="4"/>
+            <!-- Borde interior -->
+            <polygon points="38,10 162,10 189,64 162,118 38,118 11,64" fill="none" stroke="#c9a46a" stroke-width="1" opacity="0.45"/>
+            <!-- Silueta montañas (fondo oscuro) -->
+            <polygon points="10,72 45,30 65,50 100,16 135,50 155,30 190,72" fill="#4a453f" clip-path="url(#hexClip)"/>
+            <!-- Contorno montañas dorado -->
+            <polyline points="10,72 45,30 65,50 100,16 135,50 155,30 190,72"
+                      fill="none" stroke="#c9a46a" stroke-width="2"
+                      stroke-linejoin="round" stroke-linecap="round"
+                      clip-path="url(#hexClip)"/>
+            <!-- "pampa" DOMINANTE -->
+            <text x="100" y="93"
+                  text-anchor="middle"
+                  fill="#ffffff"
+                  font-family="'Playfair Display',Georgia,serif"
+                  font-size="40"
+                  font-weight="900"
+                  letter-spacing="3">pampa</text>
+            <!-- Puntos decorativos + "outdoor" en minúsculas -->
+            <circle cx="44" cy="109" r="2.2" fill="#c9a46a" opacity="0.9"/>
+            <circle cx="156" cy="109" r="2.2" fill="#c9a46a" opacity="0.9"/>
+            <text x="100" y="113"
+                  text-anchor="middle"
+                  fill="#c9a46a"
+                  font-family="Georgia,serif"
+                  font-size="10"
+                  font-weight="600"
+                  letter-spacing="5.5">outdoor</text>
+          </svg>
+        </div>
+      </a>
+
+      <!-- Nav principal -->
+      <nav class="nav" id="nav">
+        <ul class="nav-list">
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link">Marcas <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown">
+              <a href="pages/marca.html?m=columbia">Columbia</a>
+              <a href="pages/marca.html?m=patagonia">Patagonia</a>
+              <a href="pages/marca.html?m=north-face">The North Face</a>
+              <a href="pages/marca.html?m=shimano">Shimano</a>
+              <a href="pages/marca.html?m=rapala">Rapala</a>
+              <a href="pages/marca.html?m=buff">Buff</a>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link">Pesca <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown">
+              <a href="pages/categoria.html?cat=canas">Cañas y Reeles</a>
+              <a href="pages/categoria.html?cat=ropa-pesca">Ropa de Pesca</a>
+              <a href="pages/categoria.html?cat=anzuelos">Anzuelos y Señuelos</a>
+              <a href="pages/categoria.html?cat=accesorios-pesca">Accesorios</a>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link">Camperas <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown">
+              <a href="pages/categoria.html?cat=softshell">Softshell</a>
+              <a href="pages/categoria.html?cat=hardshell">Hardshell</a>
+              <a href="pages/categoria.html?cat=pluma">Pluma / Down</a>
+              <a href="pages/categoria.html?cat=polar">Polar / Fleece</a>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link">Calzado <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown">
+              <a href="pages/categoria.html?cat=trekking">Trekking</a>
+              <a href="pages/categoria.html?cat=botas">Botas de Montaña</a>
+              <a href="pages/categoria.html?cat=sandalias">Sandalias Outdoor</a>
+              <a href="pages/categoria.html?cat=trail">Trail Running</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="pages/ofertas.html" class="nav-link nav-link--ofertas">Ofertas</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Acciones -->
+      <div class="header-actions">
+        <button class="btn-icon" id="searchToggle" aria-label="Buscar">
+          <i class="fas fa-search"></i>
+        </button>
+        <button class="btn-icon" aria-label="Mi cuenta">
+          <i class="fas fa-user"></i>
+        </button>
+        <button class="btn-icon cart-btn" id="cartToggle" aria-label="Carrito">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de búsqueda -->
+    <div class="search-bar" id="searchBar">
+      <div class="search-bar-inner">
+        <input type="text" placeholder="Buscar productos, marcas, categorías..." id="searchInput" />
+        <button aria-label="Buscar"><i class="fas fa-search"></i></button>
+        <button class="search-close" id="searchClose" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-slides">
+      <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1600&q=85');">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="hero-tag">Nueva Colección 2025</span>
+          <h1>Equipate para<br><strong>la Aventura</strong></h1>
+          <p>Indumentaria y equipamiento outdoor de las mejores marcas del mundo</p>
+          <div class="hero-btns">
+            <a href="pages/productos.html" class="btn btn-primary">Ver Colección</a>
+            <a href="pages/categoria.html?cat=camperas" class="btn btn-outline">Camperas</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1493787039806-2edcbe808750?w=1600&q=85');">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="hero-tag">Temporada de Pesca</span>
+          <h1>Todo para<br><strong>el Pescador</strong></h1>
+          <p>Equipo profesional para salir a pescar en cualquier condición</p>
+          <div class="hero-btns">
+            <a href="pages/categoria.html?cat=ropa-pesca" class="btn btn-primary">Ver Pesca</a>
+            <a href="pages/categoria.html?cat=accesorios-pesca" class="btn btn-outline">Accesorios</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Dots -->
+    <div class="hero-dots">
+      <button class="dot active" data-slide="0"></button>
+      <button class="dot" data-slide="1"></button>
+    </div>
+    <!-- Arrows -->
+    <button class="hero-arrow hero-arrow--prev" id="heroPrev"><i class="fas fa-chevron-left"></i></button>
+    <button class="hero-arrow hero-arrow--next" id="heroNext"><i class="fas fa-chevron-right"></i></button>
+  </section>
+
+  <!-- ===== CATEGORÍAS DESTACADAS ===== -->
+  <section class="section categories-section">
+    <div class="container">
+      <h2 class="section-title">Categorías</h2>
+      <div class="categories-grid">
+        <a href="pages/categoria.html?cat=camperas" class="cat-card cat-card--tall">
+          <div class="cat-card-img" style="background-image:url('https://images.unsplash.com/flagged/photo-1595712137256-35a05bff0d9e?w=700&q=85')"></div>
+          <div class="cat-card-body">
+            <h3>Camperas</h3>
+            <span>Ver productos <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="pages/categoria.html?cat=ropa-pesca" class="cat-card">
+          <div class="cat-card-img" style="background-image:url('https://images.unsplash.com/photo-1493787039806-2edcbe808750?w=600&q=85')"></div>
+          <div class="cat-card-body">
+            <h3>Pesca</h3>
+            <span>Ver productos <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="pages/categoria.html?cat=trekking" class="cat-card">
+          <div class="cat-card-img" style="background-image:url('https://images.unsplash.com/photo-1535369451226-a89bc36c6c5b?w=600&q=85')"></div>
+          <div class="cat-card-body">
+            <h3>Calzado</h3>
+            <span>Ver productos <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="pages/categoria.html?cat=accesorios" class="cat-card">
+          <div class="cat-card-img" style="background-image:url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=85')"></div>
+          <div class="cat-card-body">
+            <h3>Accesorios</h3>
+            <span>Ver productos <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTOS DESTACADOS ===== -->
+  <section class="section products-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Productos Destacados</h2>
+        <a href="pages/productos.html" class="link-all">Ver todos <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="products-grid" id="featuredProducts">
+        <!-- Generado por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARCAS ===== -->
+  <section class="section brands-section">
+    <div class="container">
+      <h2 class="section-title">Nuestras Marcas</h2>
+      <div class="brands-track">
+        <div class="brands-inner" id="brandsTrack">
+          <div class="brand-logo">Columbia</div>
+          <div class="brand-logo">Patagonia</div>
+          <div class="brand-logo">The North Face</div>
+          <div class="brand-logo">Shimano</div>
+          <div class="brand-logo">Rapala</div>
+          <div class="brand-logo">Buff</div>
+          <div class="brand-logo">Salomon</div>
+          <div class="brand-logo">Merrell</div>
+          <!-- duplicate for loop -->
+          <div class="brand-logo">Columbia</div>
+          <div class="brand-logo">Patagonia</div>
+          <div class="brand-logo">The North Face</div>
+          <div class="brand-logo">Shimano</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BANNER PROMO ===== -->
+  <section class="promo-banner">
+    <div class="promo-banner-content">
+      <h2>Dos locales en Río Cuarto</h2>
+      <p>General Paz 884 &nbsp;|&nbsp; Hipólito Irigoyen 950</p>
+      <a href="pages/contacto.html" class="btn btn-primary">Cómo llegar</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <div class="footer-logo">
+            <svg viewBox="0 0 200 128" xmlns="http://www.w3.org/2000/svg" width="130">
+              <defs>
+                <clipPath id="hexClipF">
+                  <polygon points="32,3 168,3 197,64 168,125 32,125 3,64"/>
+                </clipPath>
+              </defs>
+              <polygon points="32,3 168,3 197,64 168,125 32,125 3,64" fill="#3c3830"/>
+              <polygon points="32,3 168,3 197,64 168,125 32,125 3,64" fill="none" stroke="#c9a46a" stroke-width="4"/>
+              <polygon points="38,10 162,10 189,64 162,118 38,118 11,64" fill="none" stroke="#c9a46a" stroke-width="1" opacity="0.45"/>
+              <polygon points="10,72 45,30 65,50 100,16 135,50 155,30 190,72" fill="#4a453f" clip-path="url(#hexClipF)"/>
+              <polyline points="10,72 45,30 65,50 100,16 135,50 155,30 190,72" fill="none" stroke="#c9a46a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#hexClipF)"/>
+              <text x="100" y="93" text-anchor="middle" fill="#ffffff" font-family="'Playfair Display',Georgia,serif" font-size="40" font-weight="900" letter-spacing="3">pampa</text>
+              <circle cx="44" cy="109" r="2.2" fill="#c9a46a" opacity="0.9"/>
+              <circle cx="156" cy="109" r="2.2" fill="#c9a46a" opacity="0.9"/>
+              <text x="100" y="113" text-anchor="middle" fill="#c9a46a" font-family="Georgia,serif" font-size="10" font-weight="600" letter-spacing="5.5">outdoor</text>
+            </svg>
+          </div>
+          <p>Equipamiento outdoor de calidad para quienes viven la naturaleza. Río Cuarto, Córdoba.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://wa.me/543584650658" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Categorías</h4>
+          <ul>
+            <li><a href="pages/categoria.html?cat=camperas">Camperas</a></li>
+            <li><a href="pages/categoria.html?cat=ropa-pesca">Pesca</a></li>
+            <li><a href="pages/categoria.html?cat=trekking">Calzado</a></li>
+            <li><a href="pages/categoria.html?cat=accesorios">Accesorios</a></li>
+            <li><a href="pages/ofertas.html">Ofertas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Información</h4>
+          <ul>
+            <li><a href="pages/nosotros.html">Sobre Nosotros</a></li>
+            <li><a href="pages/envios.html">Envíos y Devoluciones</a></li>
+            <li><a href="pages/talles.html">Guía de Talles</a></li>
+            <li><a href="pages/contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul class="contact-list">
+            <li><i class="fas fa-map-marker-alt"></i> General Paz 884, Río Cuarto</li>
+            <li><i class="fas fa-map-marker-alt"></i> Hipólito Irigoyen 950, Río Cuarto</li>
+            <li><i class="fas fa-phone"></i> 358 4650658</li>
+            <li><i class="fas fa-clock"></i> Lun–Sáb 9:00–20:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Pampa Outdoor. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== CARRITO LATERAL ===== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-sidebar-header">
+      <h3><i class="fas fa-shopping-bag"></i> Tu Carrito</h3>
+      <button id="cartClose" aria-label="Cerrar carrito"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Tu carrito está vacío</p>
+        <a href="pages/productos.html" class="btn btn-primary">Ver Productos</a>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>Total:</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <a href="pages/checkout.html" class="btn btn-primary btn-block">Finalizar Compra</a>
+      <button class="btn btn-outline btn-block" id="clearCart">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <!-- ===== WHATSAPP FLOAT ===== -->
+  <a href="https://wa.me/543584650658?text=Hola!%20Quiero%20consultar%20sobre%20un%20producto"
+     class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

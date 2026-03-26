@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categoría | Pampa Outdoor</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/categoria.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    <p><i class="fas fa-truck"></i> Envíos a todo el país &nbsp;|&nbsp; <i class="fas fa-map-marker-alt"></i> Río Cuarto, Córdoba &nbsp;|&nbsp; <i class="fas fa-phone"></i> 358 4650658</p>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      <a href="../index.html" class="logo">
+        <div class="logo-badge">
+          <svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+            <polygon points="60,5 110,28 110,72 60,95 10,72 10,28" fill="#3d3d3d" stroke="#c9a46a" stroke-width="3"/>
+            <polygon points="30,62 45,40 60,55 75,35 90,62" fill="none" stroke="#c9a46a" stroke-width="2.5"/>
+            <text x="60" y="58" text-anchor="middle" fill="white" font-family="Georgia,serif" font-size="18" font-weight="bold" letter-spacing="1">pampa</text>
+            <text x="60" y="72" text-anchor="middle" fill="#c9a46a" font-family="Georgia,serif" font-size="9" letter-spacing="4">OUTDOOR</text>
+          </svg>
+        </div>
+      </a>
+      <nav class="nav" id="nav">
+        <ul class="nav-list">
+          <li class="nav-item has-dropdown">
+            <a href="#" class="nav-link">Marcas <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown">
+              <a href="marca.html?m=columbia">Columbia</a>
+              <a href="marca.html?m=patagonia">Patagonia</a>
+              <a href="marca.html?m=north-face">The North Face</a>
+              <a href="marca.html?m=shimano">Shimano</a>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="categoria.html?cat=pesca" class="nav-link">Pesca <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown">
+              <a href="categoria.html?cat=ropa-pesca">Ropa de Pesca</a>
+              <a href="categoria.html?cat=accesorios-pesca">Accesorios</a>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="categoria.html?cat=camperas" class="nav-link">Camperas <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown">
+              <a href="categoria.html?cat=softshell">Softshell</a>
+              <a href="categoria.html?cat=hardshell">Hardshell</a>
+              <a href="categoria.html?cat=pluma">Pluma / Down</a>
+              <a href="categoria.html?cat=polar">Polar</a>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="categoria.html?cat=calzado" class="nav-link">Calzado <i class="fas fa-chevron-down"></i></a>
+            <div class="dropdown">
+              <a href="categoria.html?cat=trekking">Trekking</a>
+              <a href="categoria.html?cat=trail">Trail Running</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="ofertas.html" class="nav-link nav-link--ofertas">Ofertas</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-icon" id="searchToggle"><i class="fas fa-search"></i></button>
+        <button class="btn-icon"><i class="fas fa-user"></i></button>
+        <button class="btn-icon cart-btn" id="cartToggle">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="search-bar" id="searchBar">
+      <div class="search-bar-inner">
+        <input type="text" placeholder="Buscar productos..." id="searchInput" />
+        <button><i class="fas fa-search"></i></button>
+        <button class="search-close" id="searchClose"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb-bar">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="../index.html">Inicio</a>
+        <span><i class="fas fa-chevron-right"></i></span>
+        <span id="breadcrumbCat">Categoría</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="catalog-main">
+    <div class="container">
+      <div class="catalog-layout">
+
+        <!-- FILTROS SIDEBAR -->
+        <aside class="filters-sidebar" id="filtersSidebar">
+          <div class="filters-header">
+            <h3>Filtros</h3>
+            <button id="clearFilters" class="clear-filters-btn">Limpiar</button>
+          </div>
+
+          <!-- Por precio -->
+          <div class="filter-group">
+            <h4 class="filter-title">Precio <i class="fas fa-chevron-down"></i></h4>
+            <div class="filter-body">
+              <div class="price-range">
+                <input type="range" id="priceRange" min="0" max="250000" value="250000" step="1000" />
+                <div class="price-range-labels">
+                  <span>$0</span>
+                  <span id="priceRangeVal">$250.000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Por marca -->
+          <div class="filter-group">
+            <h4 class="filter-title">Marca <i class="fas fa-chevron-down"></i></h4>
+            <div class="filter-body">
+              <label class="filter-check"><input type="checkbox" value="Columbia" /> Columbia</label>
+              <label class="filter-check"><input type="checkbox" value="Patagonia" /> Patagonia</label>
+              <label class="filter-check"><input type="checkbox" value="The North Face" /> The North Face</label>
+              <label class="filter-check"><input type="checkbox" value="Shimano" /> Shimano</label>
+              <label class="filter-check"><input type="checkbox" value="Rapala" /> Rapala</label>
+              <label class="filter-check"><input type="checkbox" value="Salomon" /> Salomon</label>
+              <label class="filter-check"><input type="checkbox" value="Merrell" /> Merrell</label>
+              <label class="filter-check"><input type="checkbox" value="Buff" /> Buff</label>
+            </div>
+          </div>
+
+          <!-- Por talle -->
+          <div class="filter-group">
+            <h4 class="filter-title">Talle <i class="fas fa-chevron-down"></i></h4>
+            <div class="filter-body">
+              <div class="size-filter-grid">
+                <button class="size-filter-btn" data-size="XS">XS</button>
+                <button class="size-filter-btn" data-size="S">S</button>
+                <button class="size-filter-btn" data-size="M">M</button>
+                <button class="size-filter-btn" data-size="L">L</button>
+                <button class="size-filter-btn" data-size="XL">XL</button>
+                <button class="size-filter-btn" data-size="XXL">XXL</button>
+                <button class="size-filter-btn" data-size="38">38</button>
+                <button class="size-filter-btn" data-size="39">39</button>
+                <button class="size-filter-btn" data-size="40">40</button>
+                <button class="size-filter-btn" data-size="41">41</button>
+                <button class="size-filter-btn" data-size="42">42</button>
+                <button class="size-filter-btn" data-size="43">43</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ofertas -->
+          <div class="filter-group">
+            <label class="filter-check filter-check--big">
+              <input type="checkbox" id="filterSale" /> Solo ofertas
+            </label>
+          </div>
+        </aside>
+
+        <!-- PRODUCTOS -->
+        <section class="catalog-content">
+          <div class="catalog-toolbar">
+            <h1 class="catalog-title" id="catalogTitle">Todos los productos</h1>
+            <div class="toolbar-right">
+              <span class="results-count" id="resultsCount"></span>
+              <select id="sortSelect" class="sort-select">
+                <option value="default">Ordenar por</option>
+                <option value="price-asc">Menor precio</option>
+                <option value="price-desc">Mayor precio</option>
+                <option value="name">Nombre A–Z</option>
+                <option value="discount">Mayor descuento</option>
+              </select>
+              <button class="btn-icon" id="toggleFilters" title="Mostrar filtros">
+                <i class="fas fa-sliders-h"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="products-grid" id="catalogGrid">
+            <!-- Renderizado por JS -->
+          </div>
+
+          <div class="no-results" id="noResults" style="display:none">
+            <i class="fas fa-search"></i>
+            <p>No se encontraron productos con esos filtros.</p>
+            <button onclick="resetAllFilters()" class="btn btn-primary">Ver todos</button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <div class="footer-logo">
+            <svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" width="80">
+              <polygon points="60,5 110,28 110,72 60,95 10,72 10,28" fill="#3d3d3d" stroke="#c9a46a" stroke-width="3"/>
+              <polygon points="30,62 45,40 60,55 75,35 90,62" fill="none" stroke="#c9a46a" stroke-width="2.5"/>
+              <text x="60" y="58" text-anchor="middle" fill="white" font-family="Georgia,serif" font-size="18" font-weight="bold">pampa</text>
+              <text x="60" y="72" text-anchor="middle" fill="#c9a46a" font-family="Georgia,serif" font-size="9" letter-spacing="4">OUTDOOR</text>
+            </svg>
+          </div>
+          <p>Equipamiento outdoor de calidad. Río Cuarto, Córdoba.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul class="contact-list">
+            <li><i class="fas fa-map-marker-alt"></i> General Paz 884</li>
+            <li><i class="fas fa-map-marker-alt"></i> Hipólito Irigoyen 950</li>
+            <li><i class="fas fa-phone"></i> 358 4650658</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2025 Pampa Outdoor.</p></div>
+    </div>
+  </footer>
+
+  <!-- CARRITO -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-sidebar-header">
+      <h3><i class="fas fa-shopping-bag"></i> Tu Carrito</h3>
+      <button id="cartClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Tu carrito está vacío</p>
+        <a href="productos.html" class="btn btn-primary">Ver Productos</a>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total"><span>Total:</span><strong id="cartTotal">$0</strong></div>
+      <a href="checkout.html" class="btn btn-primary btn-block">Finalizar Compra</a>
+      <button class="btn btn-outline btn-block" id="clearCart">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <a href="https://wa.me/543584650658" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/categoria.js"></script>
+</body>
+</html>

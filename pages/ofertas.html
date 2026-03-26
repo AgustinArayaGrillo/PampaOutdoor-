@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ofertas | Pampa Outdoor</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/categoria.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    .offers-hero {
+      background: linear-gradient(135deg, #c0392b 0%, var(--orange) 100%);
+      padding: 52px 24px;
+      text-align: center;
+      color: #fff;
+    }
+    .offers-hero h1 { font-family:'Playfair Display',serif; font-size:2.6rem; margin-bottom:8px; }
+    .offers-hero p { opacity:.85; font-size:1.05rem; }
+    .offers-hero .tag {
+      display:inline-block; background:rgba(255,255,255,.2);
+      padding:4px 14px; border-radius:20px; font-size:.78rem;
+      font-weight:700; letter-spacing:.08em; margin-bottom:14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announcement-bar">
+    <p><i class="fas fa-fire"></i> Ofertas especiales con hasta 30% OFF &nbsp;|&nbsp; <i class="fas fa-phone"></i> 358 4650658</p>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header-inner">
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      <a href="../index.html" class="logo">
+        <svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+          <polygon points="60,5 110,28 110,72 60,95 10,72 10,28" fill="#3d3d3d" stroke="#c9a46a" stroke-width="3"/>
+          <polygon points="30,62 45,40 60,55 75,35 90,62" fill="none" stroke="#c9a46a" stroke-width="2.5"/>
+          <text x="60" y="58" text-anchor="middle" fill="white" font-family="Georgia,serif" font-size="18" font-weight="bold">pampa</text>
+          <text x="60" y="72" text-anchor="middle" fill="#c9a46a" font-family="Georgia,serif" font-size="9" letter-spacing="4">OUTDOOR</text>
+        </svg>
+      </a>
+      <nav class="nav" id="nav">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="categoria.html?cat=camperas" class="nav-link">Camperas</a></li>
+          <li class="nav-item"><a href="categoria.html?cat=pesca" class="nav-link">Pesca</a></li>
+          <li class="nav-item"><a href="categoria.html?cat=calzado" class="nav-link">Calzado</a></li>
+          <li class="nav-item"><a href="ofertas.html" class="nav-link nav-link--ofertas">Ofertas</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-icon cart-btn" id="cartToggle">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="offers-hero">
+    <span class="tag"><i class="fas fa-fire"></i> LIQUIDACIÓN</span>
+    <h1>Ofertas Especiales</h1>
+    <p>Los mejores precios del año en indumentaria y equipamiento outdoor</p>
+  </div>
+
+  <main class="catalog-main">
+    <div class="container">
+      <div class="catalog-toolbar" style="margin-bottom:28px">
+        <h2 class="catalog-title">Productos en oferta</h2>
+        <div class="toolbar-right">
+          <span class="results-count" id="resultsCount"></span>
+          <select id="sortSelect" class="sort-select">
+            <option value="discount">Mayor descuento</option>
+            <option value="price-asc">Menor precio</option>
+            <option value="price-desc">Mayor precio</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-grid" id="offersGrid"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom"><p>&copy; 2025 Pampa Outdoor.</p></div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-sidebar-header">
+      <h3><i class="fas fa-shopping-bag"></i> Tu Carrito</h3>
+      <button id="cartClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <i class="fas fa-shopping-bag"></i><p>Tu carrito está vacío</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total"><span>Total:</span><strong id="cartTotal">$0</strong></div>
+      <a href="checkout.html" class="btn btn-primary btn-block">Finalizar Compra</a>
+      <button class="btn btn-outline btn-block" id="clearCart">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <a href="https://wa.me/543584650658" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      function renderOffers(sort = "discount") {
+        let list = PRODUCTS.filter(p => p.oldPrice != null);
+        if (sort === "discount") list.sort((a,b) => (b.oldPrice-b.price)/b.oldPrice - (a.oldPrice-a.price)/a.oldPrice);
+        else if (sort === "price-asc") list.sort((a,b) => a.price - b.price);
+        else if (sort === "price-desc") list.sort((a,b) => b.price - a.price);
+        const grid = document.getElementById("offersGrid");
+        const count = document.getElementById("resultsCount");
+        if(count) count.textContent = `${list.length} producto${list.length!==1?'s':''}`;
+        if(grid) grid.innerHTML = list.map(p => productCardHTML(p)).join("");
+      }
+      renderOffers();
+      document.getElementById("sortSelect")?.addEventListener("change", e => renderOffers(e.target.value));
+    });
+  </script>
+</body>
+</html>

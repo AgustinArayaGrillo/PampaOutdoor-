@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto | Pampa Outdoor</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/contacto.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="announcement-bar">
+    <p><i class="fas fa-truck"></i> Envíos a todo el país &nbsp;|&nbsp; <i class="fas fa-map-marker-alt"></i> Río Cuarto, Córdoba &nbsp;|&nbsp; <i class="fas fa-phone"></i> 358 4650658</p>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header-inner">
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      <a href="../index.html" class="logo">
+        <svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+          <polygon points="60,5 110,28 110,72 60,95 10,72 10,28" fill="#3d3d3d" stroke="#c9a46a" stroke-width="3"/>
+          <polygon points="30,62 45,40 60,55 75,35 90,62" fill="none" stroke="#c9a46a" stroke-width="2.5"/>
+          <text x="60" y="58" text-anchor="middle" fill="white" font-family="Georgia,serif" font-size="18" font-weight="bold">pampa</text>
+          <text x="60" y="72" text-anchor="middle" fill="#c9a46a" font-family="Georgia,serif" font-size="9" letter-spacing="4">OUTDOOR</text>
+        </svg>
+      </a>
+      <nav class="nav" id="nav">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="categoria.html?cat=camperas" class="nav-link">Camperas</a></li>
+          <li class="nav-item"><a href="categoria.html?cat=pesca" class="nav-link">Pesca</a></li>
+          <li class="nav-item"><a href="categoria.html?cat=calzado" class="nav-link">Calzado</a></li>
+          <li class="nav-item"><a href="categoria.html?cat=accesorios" class="nav-link">Accesorios</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-icon cart-btn" id="cartToggle">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <h1>Contacto</h1>
+      <p>Estamos en Río Cuarto para ayudarte</p>
+    </div>
+  </div>
+
+  <main class="contact-main">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- INFO -->
+        <div class="contact-info">
+          <h2>Nuestros locales</h2>
+          <div class="store-cards">
+            <div class="store-card">
+              <div class="store-card-icon"><i class="fas fa-store"></i></div>
+              <div>
+                <h3>Local Centro</h3>
+                <p><i class="fas fa-map-marker-alt"></i> General Paz 884, Río Cuarto</p>
+                <p><i class="fas fa-clock"></i> Lun–Vie 9:00–20:00 · Sáb 9:00–13:00</p>
+              </div>
+            </div>
+            <div class="store-card">
+              <div class="store-card-icon"><i class="fas fa-store"></i></div>
+              <div>
+                <h3>Local Hipólito Irigoyen</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Hipólito Irigoyen 950, Río Cuarto</p>
+                <p><i class="fas fa-clock"></i> Lun–Vie 9:00–20:00 · Sáb 9:00–13:00</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-channels">
+            <a href="tel:3584650658" class="channel-btn">
+              <i class="fas fa-phone"></i>
+              <div><span>Llamanos</span><strong>358 4650658</strong></div>
+            </a>
+            <a href="https://wa.me/543584650658" target="_blank" class="channel-btn channel-btn--wa">
+              <i class="fab fa-whatsapp"></i>
+              <div><span>WhatsApp</span><strong>Chateá con nosotros</strong></div>
+            </a>
+          </div>
+        </div>
+
+        <!-- FORMULARIO -->
+        <div class="contact-form-wrap">
+          <h2>Envianos un mensaje</h2>
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nombre *</label>
+                <input type="text" name="nombre" placeholder="Tu nombre" required />
+              </div>
+              <div class="form-group">
+                <label>Email *</label>
+                <input type="email" name="email" placeholder="tu@email.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input type="tel" name="telefono" placeholder="358 xxxxxxx" />
+            </div>
+            <div class="form-group">
+              <label>Asunto *</label>
+              <select name="asunto" required>
+                <option value="">Seleccioná un asunto</option>
+                <option>Consulta sobre producto</option>
+                <option>Pedido / Compra</option>
+                <option>Envío y devoluciones</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Mensaje *</label>
+              <textarea name="mensaje" rows="5" placeholder="Escribí tu consulta..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+              <i class="fas fa-paper-plane"></i> Enviar mensaje
+            </button>
+            <div class="form-success" id="formSuccess">
+              <i class="fas fa-check-circle"></i> ¡Mensaje enviado! Te contactamos pronto.
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom"><p>&copy; 2025 Pampa Outdoor. Todos los derechos reservados.</p></div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-sidebar-header">
+      <h3><i class="fas fa-shopping-bag"></i> Tu Carrito</h3>
+      <button id="cartClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Tu carrito está vacío</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total"><span>Total:</span><strong id="cartTotal">$0</strong></div>
+      <a href="checkout.html" class="btn btn-primary btn-block">Finalizar Compra</a>
+    </div>
+  </aside>
+
+  <a href="https://wa.me/543584650658" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.getElementById("contactForm")?.addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("formSuccess").style.display = "flex";
+      this.reset();
+      setTimeout(() => { document.getElementById("formSuccess").style.display = "none"; }, 4000);
+    });
+  </script>
+</body>
+</html>
