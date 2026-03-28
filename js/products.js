@@ -141,7 +141,7 @@ const PRODUCTS = [
   {
     id: 9,
     name: "Bota Trekking Moab 3 Mid WP",
-    brand: "Merrell",
+    brand: "Julbo",
     category: "calzado",
     subcategory: "trekking",
     price: 95000,

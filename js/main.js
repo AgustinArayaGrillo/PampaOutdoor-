@@ -131,9 +131,117 @@ function getSelectedSize(btn) {
   return selected?.dataset.size || null;
 }
 
-// Quick view (placeholder)
+// ── Quick View Modal ─────────────────────────────────────────
 function quickView(productId) {
   const p = PRODUCTS.find(x => x.id === productId);
   if (!p) return;
-  showToast(`Vista rápida: ${p.name}`);
+
+  // Crear modal si no existe
+  if (!document.getElementById("quickViewModal")) {
+    const modal = document.createElement("div");
+    modal.id = "quickViewModal";
+    modal.className = "qv-overlay";
+    modal.innerHTML = `
+      <div class="qv-modal">
+        <button class="qv-close" id="qvClose" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+        <div class="qv-body">
+          <div class="qv-img-col">
+            <img id="qvImage" src="" alt="" />
+            <span id="qvBadge" class="product-badge" style="display:none"></span>
+          </div>
+          <div class="qv-info-col">
+            <div id="qvBrand" class="product-brand"></div>
+            <h2 id="qvName" class="qv-name"></h2>
+            <div id="qvPrice" class="product-price"></div>
+            <p id="qvDesc" class="qv-desc"></p>
+            <div class="qv-label">Talle</div>
+            <div id="qvSizes" class="product-sizes"></div>
+            <div class="qv-label" id="qvColorsLabel">Color</div>
+            <div id="qvColors" class="qv-colors"></div>
+            <button class="btn-add-cart qv-add-btn" id="qvAddBtn">
+              <i class="fas fa-shopping-bag"></i> Agregar al carrito
+            </button>
+            <a id="qvWa" href="" target="_blank" class="qv-wa-btn">
+              <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+
+    document.getElementById("qvClose").addEventListener("click", closeQuickView);
+    modal.addEventListener("click", e => { if (e.target === modal) closeQuickView(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeQuickView(); });
+
+    // Size selector dentro del modal
+    modal.addEventListener("click", e => {
+      if (e.target.classList.contains("size-tag")) {
+        modal.querySelectorAll(".size-tag").forEach(s => s.classList.remove("selected"));
+        e.target.classList.add("selected");
+      }
+      if (e.target.classList.contains("qv-color-tag")) {
+        modal.querySelectorAll(".qv-color-tag").forEach(s => s.classList.remove("selected"));
+        e.target.classList.add("selected");
+      }
+    });
+  }
+
+  // Poblar datos
+  const discount = p.oldPrice ? calcDiscount(p.price, p.oldPrice) : null;
+
+  document.getElementById("qvImage").src = p.image;
+  document.getElementById("qvImage").alt = p.name;
+  document.getElementById("qvBrand").textContent = p.brand;
+  document.getElementById("qvName").textContent = p.name;
+  document.getElementById("qvDesc").textContent = p.description || "";
+
+  const badgeEl = document.getElementById("qvBadge");
+  if (p.badge) {
+    badgeEl.textContent = p.badge;
+    badgeEl.className = `product-badge${p.badgeType === "sale" ? " sale" : ""}`;
+    badgeEl.style.display = "block";
+  } else {
+    badgeEl.style.display = "none";
+  }
+
+  document.getElementById("qvPrice").innerHTML = p.oldPrice
+    ? `<span class="price-current">${formatPrice(p.price)}</span>
+       <span class="price-old">${formatPrice(p.oldPrice)}</span>
+       <span class="price-discount">-${discount}%</span>`
+    : `<span class="price-current">${formatPrice(p.price)}</span>`;
+
+  document.getElementById("qvSizes").innerHTML = p.sizes.map((s, i) =>
+    `<span class="size-tag${i === 0 ? " selected" : ""}" data-size="${s}">${s}</span>`
+  ).join("");
+
+  const colorsEl = document.getElementById("qvColors");
+  const colorsLabel = document.getElementById("qvColorsLabel");
+  if (p.colors && p.colors.length) {
+    colorsEl.innerHTML = p.colors.map((c, i) =>
+      `<span class="qv-color-tag${i === 0 ? " selected" : ""}">${c}</span>`
+    ).join("");
+    colorsEl.style.display = "flex";
+    colorsLabel.style.display = "block";
+  } else {
+    colorsEl.style.display = "none";
+    colorsLabel.style.display = "none";
+  }
+
+  document.getElementById("qvAddBtn").onclick = () => {
+    const size = document.querySelector("#quickViewModal .size-tag.selected")?.dataset.size || p.sizes[0];
+    addToCart(p.id, size);
+    closeQuickView();
+  };
+
+  const waMsg = encodeURIComponent(`Hola! Quiero consultar sobre: ${p.name} (${p.brand}) - Precio: ${formatPrice(p.price)}`);
+  document.getElementById("qvWa").href = `https://wa.me/543584650658?text=${waMsg}`;
+
+  // Mostrar
+  document.getElementById("quickViewModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeQuickView() {
+  document.getElementById("quickViewModal")?.classList.remove("open");
+  document.body.style.overflow = "";
 }

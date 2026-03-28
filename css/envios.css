@@ -1,0 +1,298 @@
+/* ============================================================
+   PAMPA OUTDOOR — Estilos página Envíos y Devoluciones
+   ============================================================ */
+
+.page-hero {
+  padding: 72px 24px;
+  text-align: center;
+  color: var(--white);
+}
+.envios-hero {
+  background: linear-gradient(135deg, rgba(30,22,14,.82), rgba(61,61,61,.75)),
+              url('https://images.unsplash.com/photo-1566241440091-ec10de8db2e1?w=1600&q=80') center/cover no-repeat;
+}
+.page-tag {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--dark);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+.page-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+.page-hero p { opacity: .85; font-size: 1.05rem; }
+
+/* Layout principal */
+.envios-main { padding: 64px 0; }
+
+.envios-section {
+  margin-bottom: 72px;
+}
+
+.envios-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--dark);
+  margin-bottom: 32px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.envios-title i { color: var(--gold); font-size: 1.3rem; }
+
+/* Cards de envío */
+.envio-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.envio-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  transition: box-shadow var(--trans), transform var(--trans);
+}
+.envio-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+
+.envio-card-icon {
+  width: 56px; height: 56px;
+  background: var(--dark);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  font-size: 1.3rem;
+  margin-bottom: 18px;
+}
+.envio-card-icon--free { background: var(--orange); color: var(--white); }
+
+.envio-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+
+.envio-price {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--orange);
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 12px;
+}
+.envio-price.free { color: #1a7a40; }
+
+.envio-card > .envio-card-body > p {
+  font-size: .87rem;
+  color: var(--gray);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.envio-features {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.envio-features li {
+  font-size: .83rem;
+  color: var(--gray);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.envio-features li i { color: var(--orange); font-size: .75rem; }
+
+.envio-nota {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #fff8f0;
+  border: 1px solid #f0d4b0;
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+  font-size: .88rem;
+}
+.envio-nota i { color: var(--gold); font-size: 1.1rem; flex-shrink: 0; }
+
+/* Plazos */
+.plazos-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--light);
+  border-radius: var(--radius);
+  padding: 40px 32px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.plazo-item { text-align: center; padding: 0 16px; }
+.plazo-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--orange);
+  display: block;
+  margin-bottom: 6px;
+}
+.plazo-label { font-size: .8rem; color: var(--gray); max-width: 120px; line-height: 1.4; }
+.plazo-divider { color: var(--border); font-size: 1.2rem; padding: 0 4px; }
+.plazo-nota { font-size: .85rem; color: var(--gray); text-align: center; }
+
+/* Devoluciones */
+.devolucion-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 48px;
+  align-items: start;
+}
+.devolucion-badge {
+  width: 120px; height: 120px;
+  background: linear-gradient(135deg, var(--orange), var(--brown));
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  color: var(--white);
+}
+.devolucion-badge strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.devolucion-badge span { font-size: .75rem; opacity: .9; text-align: center; line-height: 1.2; }
+
+.devolucion-info p {
+  font-size: .88rem;
+  color: var(--gray);
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+.devolucion-pasos h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--dark);
+}
+.pasos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+}
+.pasos-list li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.paso-num {
+  width: 32px; height: 32px;
+  background: var(--dark);
+  color: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: .85rem;
+  flex-shrink: 0;
+}
+.pasos-list li > div > strong { font-size: .9rem; display: block; margin-bottom: 4px; }
+.pasos-list li > div > p { font-size: .83rem; color: var(--gray); line-height: 1.6; }
+
+/* FAQ */
+.faq-list { display: flex; flex-direction: column; gap: 0; }
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+.faq-item:first-child { border-top: 1px solid var(--border); }
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 4px;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--dark);
+  text-align: left;
+  gap: 16px;
+  transition: color var(--trans);
+}
+.faq-question:hover { color: var(--orange); }
+.faq-question i {
+  color: var(--gold);
+  font-size: .8rem;
+  flex-shrink: 0;
+  transition: transform var(--trans);
+}
+.faq-item.open .faq-question i { transform: rotate(180deg); }
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .35s ease, padding .35s ease;
+}
+.faq-item.open .faq-answer { max-height: 200px; padding-bottom: 18px; }
+.faq-answer p {
+  font-size: .88rem;
+  color: var(--gray);
+  line-height: 1.8;
+  padding: 0 4px;
+}
+
+/* CTA Final */
+.envios-cta {
+  background: linear-gradient(135deg, var(--dark), #2a2a2a);
+  border-radius: 16px;
+  padding: 56px 32px;
+  text-align: center;
+  color: var(--white);
+}
+.envios-cta h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+.envios-cta p { opacity: .8; margin-bottom: 28px; font-size: 1rem; }
+.envios-cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: .9rem;
+  font-weight: 600;
+  border: 2px solid rgba(255,255,255,.4);
+  color: var(--white);
+  transition: all var(--trans);
+}
+.btn-outline-dark:hover { background: rgba(255,255,255,.1); border-color: var(--gold); color: var(--gold); }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .envio-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .devolucion-grid { grid-template-columns: 1fr; gap: 40px; }
+  .plazos-grid { gap: 16px; }
+  .plazo-divider { display: none; }
+  .plazo-item { min-width: 140px; }
+}
+@media (max-width: 600px) {
+  .page-hero h1 { font-size: 2rem; }
+  .envios-main { padding: 40px 0; }
+}

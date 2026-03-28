@@ -61,7 +61,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 24px;
-  height: 70px;
+  height: 96px;
   display: flex;
   align-items: center;
   gap: 32px;
@@ -70,6 +70,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 /* Logo */
 .logo { display: flex; align-items: center; }
 .logo-svg { width: 105px; height: 70px; }
+.logo-img { height: 88px; width: auto; display: block; }
 
 /* Nav */
 .nav { flex: 1; }
@@ -555,7 +556,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   padding-bottom: 48px;
   border-bottom: 1px solid rgba(255,255,255,.1);
 }
+.footer-brand { display: flex; flex-direction: column; justify-content: flex-start; }
 .footer-brand p { font-size: .88rem; line-height: 1.7; margin: 14px 0 20px; }
+.footer-logo-img { height: 130px; width: auto; display: block; }
 .footer-col h4 {
   color: var(--white);
   font-size: .9rem;
@@ -686,6 +689,137 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .cart-footer .btn { margin-bottom: 8px; }
 .cart-footer .btn-outline { color: var(--gray); border-color: var(--border); }
 .cart-footer .btn-outline:hover { background: var(--light); color: var(--dark); }
+
+/* ---------- QUICK VIEW MODAL ---------- */
+.qv-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.qv-overlay.open { opacity: 1; pointer-events: all; }
+
+.qv-modal {
+  background: var(--white);
+  border-radius: 16px;
+  max-width: 860px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  transform: translateY(24px);
+  transition: transform .3s ease;
+  box-shadow: 0 24px 80px rgba(0,0,0,.25);
+}
+.qv-overlay.open .qv-modal { transform: translateY(0); }
+
+.qv-close {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--light);
+  color: var(--dark);
+  font-size: .95rem;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10;
+  transition: background var(--trans), color var(--trans);
+}
+.qv-close:hover { background: var(--orange); color: #fff; }
+
+.qv-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.qv-img-col {
+  position: relative;
+  background: var(--light);
+  border-radius: 16px 0 0 16px;
+  overflow: hidden;
+  min-height: 440px;
+}
+.qv-img-col img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.qv-img-col .product-badge { position: absolute; top: 14px; left: 14px; }
+
+.qv-info-col {
+  padding: 36px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.qv-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--dark);
+}
+
+.qv-desc {
+  font-size: .87rem;
+  color: var(--gray);
+  line-height: 1.75;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 2px;
+}
+
+.qv-label {
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--dark);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin-bottom: -6px;
+}
+
+.qv-colors { display: flex; flex-wrap: wrap; gap: 6px; }
+.qv-color-tag {
+  font-size: .78rem;
+  padding: 4px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  color: var(--gray);
+  cursor: pointer;
+  transition: border-color var(--trans), color var(--trans);
+}
+.qv-color-tag.selected,
+.qv-color-tag:hover { border-color: var(--orange); color: var(--orange); }
+
+.qv-add-btn { padding: 13px; font-size: .95rem; }
+
+.qv-wa-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px;
+  background: #25d366;
+  color: #fff;
+  border-radius: 8px;
+  font-size: .88rem;
+  font-weight: 600;
+  transition: background var(--trans);
+}
+.qv-wa-btn:hover { background: #1da851; }
+.qv-wa-btn i { font-size: 1.1rem; }
+
+@media (max-width: 700px) {
+  .qv-body { grid-template-columns: 1fr; }
+  .qv-img-col { min-height: 260px; border-radius: 16px 16px 0 0; }
+  .qv-info-col { padding: 22px 18px; }
+}
 
 /* ---------- WHATSAPP FLOAT ---------- */
 .whatsapp-float {

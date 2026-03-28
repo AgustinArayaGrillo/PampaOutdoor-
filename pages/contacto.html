@@ -18,14 +18,7 @@
   <header class="header" id="header">
     <div class="header-inner">
       <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
-      <a href="../index.html" class="logo">
-        <svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
-          <polygon points="60,5 110,28 110,72 60,95 10,72 10,28" fill="#3d3d3d" stroke="#c9a46a" stroke-width="3"/>
-          <polygon points="30,62 45,40 60,55 75,35 90,62" fill="none" stroke="#c9a46a" stroke-width="2.5"/>
-          <text x="60" y="58" text-anchor="middle" fill="white" font-family="Georgia,serif" font-size="18" font-weight="bold">pampa</text>
-          <text x="60" y="72" text-anchor="middle" fill="#c9a46a" font-family="Georgia,serif" font-size="9" letter-spacing="4">OUTDOOR</text>
-        </svg>
-      </a>
+      <a href="../index.html" class="logo"><img src="../images/logo.png" class="logo-img" alt="Pampa Outdoor" /></a>
       <nav class="nav" id="nav">
         <ul class="nav-list">
           <li class="nav-item"><a href="categoria.html?cat=camperas" class="nav-link">Camperas</a></li>
@@ -133,6 +126,60 @@
       </div>
     </div>
   </main>
+
+  <!-- ===== MAPAS ===== -->
+  <section class="maps-section">
+    <div class="container">
+      <h2 class="maps-title"><i class="fas fa-map-marker-alt"></i> Cómo llegar</h2>
+      <div class="maps-grid">
+
+        <div class="map-card">
+          <div class="map-card-header">
+            <div class="map-card-icon"><i class="fas fa-store"></i></div>
+            <div>
+              <h3>Local Centro</h3>
+              <p><i class="fas fa-map-marker-alt"></i> General Paz 884, Río Cuarto</p>
+              <p><i class="fas fa-clock"></i> Lun–Vie 9:00–20:00 · Sáb 9:00–13:00</p>
+            </div>
+          </div>
+          <div class="map-frame">
+            <iframe
+              src="https://maps.google.com/maps?q=General+Paz+884,+Rio+Cuarto,+Cordoba,+Argentina&output=embed&hl=es&z=16"
+              width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" title="Local Centro - General Paz 884">
+            </iframe>
+          </div>
+          <a href="https://maps.google.com/maps?q=General+Paz+884,+Rio+Cuarto,+Cordoba,+Argentina"
+             target="_blank" class="map-directions-btn">
+            <i class="fas fa-route"></i> Ver cómo llegar
+          </a>
+        </div>
+
+        <div class="map-card">
+          <div class="map-card-header">
+            <div class="map-card-icon"><i class="fas fa-store"></i></div>
+            <div>
+              <h3>Local Hipólito Irigoyen</h3>
+              <p><i class="fas fa-map-marker-alt"></i> Hipólito Irigoyen 950, Río Cuarto</p>
+              <p><i class="fas fa-clock"></i> Lun–Vie 9:00–20:00 · Sáb 9:00–13:00</p>
+            </div>
+          </div>
+          <div class="map-frame">
+            <iframe
+              src="https://maps.google.com/maps?q=Hipolito+Irigoyen+950,+Rio+Cuarto,+Cordoba,+Argentina&output=embed&hl=es&z=16"
+              width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" title="Local Hipólito Irigoyen 950">
+            </iframe>
+          </div>
+          <a href="https://maps.google.com/maps?q=Hipolito+Irigoyen+950,+Rio+Cuarto,+Cordoba,+Argentina"
+             target="_blank" class="map-directions-btn">
+            <i class="fas fa-route"></i> Ver cómo llegar
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
 
   <footer class="footer">
     <div class="container">

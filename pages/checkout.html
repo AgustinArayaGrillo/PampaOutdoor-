@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finalizar Compra | Pampa Outdoor</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/checkout.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="announcement-bar">
+    <p><i class="fas fa-truck"></i> Envíos a todo el país &nbsp;|&nbsp; <i class="fas fa-map-marker-alt"></i> Río Cuarto, Córdoba &nbsp;|&nbsp; <i class="fas fa-phone"></i> 358 4650658</p>
+  </div>
+
+  <!-- Header simplificado para checkout -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo"><img src="../images/logo.png" class="logo-img" alt="Pampa Outdoor" /></a>
+      <div class="checkout-steps">
+        <span class="step active"><i class="fas fa-shopping-bag"></i> Carrito</span>
+        <i class="fas fa-chevron-right step-sep"></i>
+        <span class="step active"><i class="fas fa-clipboard-list"></i> Datos</span>
+        <i class="fas fa-chevron-right step-sep"></i>
+        <span class="step"><i class="fas fa-check-circle"></i> Confirmación</span>
+      </div>
+      <a href="../index.html" class="checkout-back">
+        <i class="fas fa-arrow-left"></i> Seguir comprando
+      </a>
+    </div>
+  </header>
+
+  <main class="checkout-main">
+    <div class="container">
+
+      <!-- ===== CARRITO VACÍO ===== -->
+      <div class="checkout-empty" id="checkoutEmpty" style="display:none">
+        <i class="fas fa-shopping-bag"></i>
+        <h2>Tu carrito está vacío</h2>
+        <p>Agregá productos para continuar con la compra.</p>
+        <a href="../index.html" class="btn btn-primary">
+          <i class="fas fa-store"></i> Ver productos
+        </a>
+      </div>
+
+      <!-- ===== CHECKOUT CONTENT ===== -->
+      <div class="checkout-layout" id="checkoutContent">
+
+        <!-- Formulario izquierda -->
+        <div class="checkout-form-col">
+          <form id="checkoutForm" novalidate>
+
+            <!-- SECCIÓN: Datos personales -->
+            <div class="form-section">
+              <h2 class="form-section-title">
+                <span class="section-num">1</span> Datos Personales
+              </h2>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Nombre *</label>
+                  <input type="text" name="nombre" placeholder="Tu nombre" required />
+                </div>
+                <div class="form-group">
+                  <label>Apellido *</label>
+                  <input type="text" name="apellido" placeholder="Tu apellido" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Email *</label>
+                  <input type="email" name="email" placeholder="tu@email.com" required />
+                </div>
+                <div class="form-group">
+                  <label>Teléfono *</label>
+                  <input type="tel" name="telefono" placeholder="358 xxxxxxx" required />
+                </div>
+              </div>
+            </div>
+
+            <!-- SECCIÓN: Método de envío -->
+            <div class="form-section">
+              <h2 class="form-section-title">
+                <span class="section-num">2</span> Método de Envío
+              </h2>
+              <div class="envio-options">
+                <label class="envio-option">
+                  <input type="radio" name="envio" value="local" checked />
+                  <div class="envio-option-body">
+                    <div class="envio-option-info">
+                      <strong><i class="fas fa-store"></i> Retiro en local</strong>
+                      <span>Listo en 1–2 horas hábiles</span>
+                    </div>
+                    <span class="envio-option-price free">Gratis</span>
+                  </div>
+                </label>
+                <label class="envio-option">
+                  <input type="radio" name="envio" value="domicilio" />
+                  <div class="envio-option-body">
+                    <div class="envio-option-info">
+                      <strong><i class="fas fa-city"></i> Envío en Río Cuarto</strong>
+                      <span>24–48 horas hábiles</span>
+                    </div>
+                    <span class="envio-option-price">$5.000</span>
+                  </div>
+                </label>
+                <label class="envio-option">
+                  <input type="radio" name="envio" value="nacional" />
+                  <div class="envio-option-body">
+                    <div class="envio-option-info">
+                      <strong><i class="fas fa-shipping-fast"></i> Correo Argentino / OCA</strong>
+                      <span>3–7 días hábiles a todo el país</span>
+                    </div>
+                    <span class="envio-option-price">$8.500</span>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Dirección (se muestra solo si elige envío) -->
+              <div class="address-section" id="addressSection" style="display:none">
+                <h3 class="address-title">Dirección de entrega</h3>
+                <div class="form-group">
+                  <label>Calle y número *</label>
+                  <input type="text" name="calle" placeholder="Ej: San Martín 1234" />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Ciudad *</label>
+                    <input type="text" name="ciudad" placeholder="Río Cuarto" />
+                  </div>
+                  <div class="form-group">
+                    <label>Provincia *</label>
+                    <select name="provincia">
+                      <option value="">Seleccioná...</option>
+                      <option>Buenos Aires</option>
+                      <option selected>Córdoba</option>
+                      <option>Santa Fe</option>
+                      <option>Mendoza</option>
+                      <option>Tucumán</option>
+                      <option>Salta</option>
+                      <option>Entre Ríos</option>
+                      <option>Misiones</option>
+                      <option>Chaco</option>
+                      <option>Corrientes</option>
+                      <option>Santiago del Estero</option>
+                      <option>San Juan</option>
+                      <option>Jujuy</option>
+                      <option>Río Negro</option>
+                      <option>Neuquén</option>
+                      <option>Formosa</option>
+                      <option>Chubut</option>
+                      <option>San Luis</option>
+                      <option>Catamarca</option>
+                      <option>La Rioja</option>
+                      <option>La Pampa</option>
+                      <option>Santa Cruz</option>
+                      <option>Tierra del Fuego</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group" style="max-width: 200px">
+                  <label>Código postal *</label>
+                  <input type="text" name="cp" placeholder="5800" maxlength="8" />
+                </div>
+                <div class="form-group">
+                  <label>Referencias (opcional)</label>
+                  <input type="text" name="referencias" placeholder="Piso, departamento, entre calles..." />
+                </div>
+              </div>
+            </div>
+
+            <!-- SECCIÓN: Método de pago -->
+            <div class="form-section">
+              <h2 class="form-section-title">
+                <span class="section-num">3</span> Método de Pago
+              </h2>
+              <div class="pago-options">
+                <label class="pago-option">
+                  <input type="radio" name="pago" value="transferencia" checked />
+                  <div class="pago-option-body">
+                    <i class="fas fa-university pago-icon"></i>
+                    <div>
+                      <strong>Transferencia / Alias</strong>
+                      <span>Alias: PAMPA.OUTDOOR.RC — Sin recargo</span>
+                    </div>
+                  </div>
+                </label>
+                <label class="pago-option">
+                  <input type="radio" name="pago" value="mercadopago" />
+                  <div class="pago-option-body">
+                    <i class="fas fa-mobile-alt pago-icon pago-icon--mp"></i>
+                    <div>
+                      <strong>Mercado Pago</strong>
+                      <span>Link de pago por WhatsApp — Sin recargo</span>
+                    </div>
+                  </div>
+                </label>
+                <label class="pago-option">
+                  <input type="radio" name="pago" value="efectivo" />
+                  <div class="pago-option-body">
+                    <i class="fas fa-money-bill-wave pago-icon pago-icon--cash"></i>
+                    <div>
+                      <strong>Efectivo en local</strong>
+                      <span>Solo disponible con retiro en local</span>
+                    </div>
+                  </div>
+                </label>
+                <label class="pago-option">
+                  <input type="radio" name="pago" value="tarjeta" />
+                  <div class="pago-option-body">
+                    <i class="fas fa-credit-card pago-icon pago-icon--card"></i>
+                    <div>
+                      <strong>Tarjeta débito / crédito</strong>
+                      <span>Abonás en el local o por POS virtual</span>
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Notas adicionales -->
+            <div class="form-section">
+              <h2 class="form-section-title">
+                <span class="section-num">4</span> Notas del Pedido
+                <span class="optional-label">(Opcional)</span>
+              </h2>
+              <div class="form-group">
+                <textarea name="notas" rows="3" placeholder="¿Alguna indicación especial para tu pedido?"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-checkout">
+              <i class="fas fa-lock"></i> Confirmar Pedido
+            </button>
+
+            <p class="checkout-seguro">
+              <i class="fas fa-shield-alt"></i> Tus datos están seguros. Confirmamos tu pedido por WhatsApp.
+            </p>
+
+          </form>
+        </div>
+
+        <!-- Resumen derecha -->
+        <div class="checkout-summary-col">
+          <div class="order-summary" id="orderSummary">
+            <h3 class="order-summary-title">Resumen del Pedido</h3>
+            <div class="order-items" id="orderItems">
+              <!-- Generado por JS -->
+            </div>
+            <div class="order-totals">
+              <div class="order-total-row">
+                <span>Subtotal</span>
+                <span id="orderSubtotal">$0</span>
+              </div>
+              <div class="order-total-row">
+                <span>Envío</span>
+                <span id="orderShipping">Gratis</span>
+              </div>
+              <div class="order-total-row order-total-row--total">
+                <span>Total</span>
+                <strong id="orderTotal">$0</strong>
+              </div>
+            </div>
+            <div class="order-security">
+              <div class="security-item"><i class="fas fa-truck"></i> Envíos a todo el país</div>
+              <div class="security-item"><i class="fas fa-undo"></i> 30 días para devolver</div>
+              <div class="security-item"><i class="fab fa-whatsapp"></i> Confirmamos por WhatsApp</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ===== CONFIRMACIÓN ===== -->
+      <div class="checkout-confirm" id="checkoutConfirm" style="display:none">
+        <div class="confirm-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h2>¡Pedido Confirmado!</h2>
+        <p>Gracias por tu compra. En breve te contactamos por WhatsApp para coordinar el pago y la entrega.</p>
+        <div class="confirm-order-num">
+          Número de pedido: <strong id="orderNumber"></strong>
+        </div>
+        <div class="confirm-btns">
+          <a href="https://wa.me/543584650658?text=Hola!%20Acabo%20de%20hacer%20un%20pedido%20en%20la%20web" class="btn btn-primary" target="_blank">
+            <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+          </a>
+          <a href="../index.html" class="btn btn-outline-dark2">
+            <i class="fas fa-home"></i> Volver al inicio
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 Pampa Outdoor. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/checkout.js"></script>
+</body>
+</html>
